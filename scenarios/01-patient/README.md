@@ -28,7 +28,7 @@ Copy InputQueueUrl from the output into INPUT_QUEUE_URL below. Send event-1 firs
 
 ```bash
 aws sqs send-message --queue-url INPUT_QUEUE_URL --message-body file://scenarios/01-patient/event-1.json --region YOUR_REGION --profile YOUR_PROFILE
-aws dynamodb get-item --table-name TABLE_NAME --key '{"pk":{"S":"state#DEMO-001"}}' --consistent-read --region YOUR_REGION --profile YOUR_PROFILE
+aws dynamodb get-item --table-name TABLE_NAME --key file://scenarios/01-patient/state-key.json --consistent-read --region YOUR_REGION --profile YOUR_PROFILE
 ```
 
 Replace TABLE_NAME from stack output. Expected state: version 1, status booked, country IN. Re-send event-1: state and accepted outbox intent should not multiply. The relay can still publish a duplicate after a publication/deletion interruption; downstream consumers must deduplicate.

@@ -8,6 +8,7 @@ Edition checked: 28 November 2026.
 - Packaging: bootstrap, executable permissions, runtime configuration and expected archive entries checked separately.
 - CloudFormation: five independent parameterized native templates pass cfn-lint 1.46.0 locally.
 - Live AWS deployment: not performed. No AWS resources or external clinical/payer/research systems were invoked during authoring validation.
-- Linux CI: results will be recorded for the exact published commit after the first push.
+- Linux CI: [run 46065257771](https://github.com/codingtalkswithvishnu/healthcare-it-serverless-aws/actions/runs/46065257771) passed for implementation commit `413d9e108e1a65988c465549c07ccf404e9204da`, including domain checks, Linux archive build, five template lints and fixture/archive inspection. A later documentation/fixture revision adds JSON state-key files to avoid shell quoting problems; the publication project records that revision and its own workflow run.
+- Dependency audit: NuGet vulnerability listing found no reported vulnerable direct or transitive packages at the checked source/date. This is not a general security certification.
 
 The local store models an atomic acceptance boundary inside one process. It does not prove real DynamoDB transaction execution. A self-contained archive build does not prove Amazon Linux runtime execution. Template lint does not prove deployment permission or region availability. The public workflow runs checks and builds without AWS credentials; it does not deploy a stack.

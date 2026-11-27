@@ -54,6 +54,7 @@ for folder,(scenario,statuses,scope) in SCENARIOS.items():
  for i,status in enumerate(statuses,1):
   event={'eventId':f'{scenario}-e{i}','source':'learning.'+scenario,'scenario':scenario,'recordId':'DEMO-001','version':i,'status':status,'occurredAt':f'2026-11-28T09:0{i}:00Z','country':'IN'}
   (d/f'event-{i}.json').write_text(json.dumps(event,indent=2)+'\n')
+ (d/'state-key.json').write_text(json.dumps({'pk':{'S':'state#DEMO-001'}},indent=2)+'\n')
  (d/'README.md').write_text(f'''# {scenario.title()} scenario
 
 {scope}
@@ -84,7 +85,7 @@ Copy InputQueueUrl from the output into INPUT_QUEUE_URL below. Send event-1 firs
 
 ```bash
 aws sqs send-message --queue-url INPUT_QUEUE_URL --message-body file://scenarios/{folder}/event-1.json --region YOUR_REGION --profile YOUR_PROFILE
-aws dynamodb get-item --table-name TABLE_NAME --key '{{"pk":{{"S":"state#DEMO-001"}}}}' --consistent-read --region YOUR_REGION --profile YOUR_PROFILE
+aws dynamodb get-item --table-name TABLE_NAME --key file://scenarios/{folder}/state-key.json --consistent-read --region YOUR_REGION --profile YOUR_PROFILE
 ```
 
 Replace TABLE_NAME from stack output. Expected state: version 1, status {statuses[0]}, country IN. Re-send event-1: state and accepted outbox intent should not multiply. The relay can still publish a duplicate after a publication/deletion interruption; downstream consumers must deduplicate.
