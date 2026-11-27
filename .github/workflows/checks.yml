@@ -1,0 +1,23 @@
+name: Reference checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and run domain behavior checks
+        run: python3 tools/build.py
+      - name: Validate CloudFormation templates
+        run: |
+          python3 -m pip install cfn-lint==1.46.0
+          cfn-lint scenarios/*/template.json
+      - name: Validate fixtures and archive
+        run: python3 tools/check_files.py

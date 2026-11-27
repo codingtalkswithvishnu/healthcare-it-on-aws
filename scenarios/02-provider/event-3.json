@@ -1,0 +1,10 @@
+{
+  "eventId": "provider-e3",
+  "source": "learning.provider",
+  "scenario": "provider",
+  "recordId": "DEMO-001",
+  "version": 3,
+  "status": "corrected",
+  "occurredAt": "2026-11-28T09:03:00Z",
+  "country": "IN"
+}

@@ -1,0 +1,10 @@
+{
+  "eventId": "payer-e3",
+  "source": "learning.payer",
+  "scenario": "payer",
+  "recordId": "DEMO-001",
+  "version": 3,
+  "status": "decision-recorded",
+  "occurredAt": "2026-11-28T09:03:00Z",
+  "country": "IN"
+}

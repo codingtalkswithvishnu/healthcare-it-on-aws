@@ -1,0 +1,10 @@
+{
+  "eventId": "patient-e2",
+  "source": "learning.patient",
+  "scenario": "patient",
+  "recordId": "DEMO-001",
+  "version": 2,
+  "status": "arrived",
+  "occurredAt": "2026-11-28T09:02:00Z",
+  "country": "IN"
+}

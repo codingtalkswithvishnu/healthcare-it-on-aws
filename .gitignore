@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+artifacts/
+.aws-sam/
+*.user
+.env
+*.zip
+
+__pycache__/
+*.pyc
