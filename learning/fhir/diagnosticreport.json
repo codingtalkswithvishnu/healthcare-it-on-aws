@@ -1,0 +1,19 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "rep-42",
+  "status": "final",
+  "code": {
+    "text": "Fictional teaching report"
+  },
+  "subject": {
+    "reference": "Patient/cg-1001"
+  },
+  "encounter": {
+    "reference": "Encounter/enc-42"
+  },
+  "result": [
+    {
+      "reference": "Observation/obs-42"
+    }
+  ]
+}

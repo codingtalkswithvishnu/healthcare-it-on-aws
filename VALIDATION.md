@@ -12,3 +12,7 @@ Edition checked: 28 November 2026.
 - Dependency audit: NuGet vulnerability listing found no reported vulnerable direct or transitive packages at the checked source/date. This is not a general security certification.
 
 The local store models an atomic acceptance boundary inside one process. It does not prove real DynamoDB transaction execution. A self-contained archive build does not prove Amazon Linux runtime execution. Template lint does not prove deployment permission or region availability. The public workflow runs checks and builds without AWS credentials; it does not deploy a stack.
+
+## Expanded learning routes — 28 November 2026
+
+The FHIR .NET project passes one reference graph and four invalid-relationship/ID mutations. The AI .NET project passes a reference response and five rejected response mutations, then explicitly demonstrates a factually false candidate that passes mechanical checks. Neither performs a network or model call. The HealthLake template passes cfn-lint and is not deployed. It provisions storage only; authenticated CRUD, partner conformance and clinical validation remain outside this exercise.

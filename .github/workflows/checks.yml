@@ -18,6 +18,10 @@ jobs:
       - name: Validate CloudFormation templates
         run: |
           python3 -m pip install cfn-lint==1.46.0
-          cfn-lint scenarios/*/template.json
+          cfn-lint scenarios/*/template.json learning/fhir/healthlake-template.json
       - name: Validate fixtures and archive
         run: python3 tools/check_files.py
+      - name: Run independent FHIR and AI learning checks
+        run: |
+          dotnet run --project learning/fhir/FhirWalkthrough.csproj
+          dotnet run --project learning/ai/AiReview.csproj

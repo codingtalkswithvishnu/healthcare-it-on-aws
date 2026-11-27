@@ -1,0 +1,13 @@
+{
+  "status": "draft",
+  "requiresHumanReview": true,
+  "summary": "REF-42 awaits an attachment; no payer decision is recorded.",
+  "evidenceIds": [
+    "E1",
+    "E2"
+  ],
+  "unresolved": [
+    "attachment receipt",
+    "payer decision"
+  ]
+}

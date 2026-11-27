@@ -1,0 +1,27 @@
+{
+  "resourceType": "Observation",
+  "id": "obs-42",
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "https://cedargrove.example/codes/tests",
+        "code": "DEMO-MEASURE"
+      }
+    ],
+    "text": "Fictional teaching measurement"
+  },
+  "subject": {
+    "reference": "Patient/cg-1001"
+  },
+  "encounter": {
+    "reference": "Encounter/enc-42"
+  },
+  "effectiveDateTime": "2026-11-28T09:15:00+05:30",
+  "valueQuantity": {
+    "value": 7,
+    "unit": "mg/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "mg/L"
+  }
+}

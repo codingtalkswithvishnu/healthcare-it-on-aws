@@ -1,0 +1,44 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Optional billed synthetic-data FHIR R4 storage exercise; not a clinical system or SMART portal.",
+  "Resources": {
+    "LearningStore": {
+      "Type": "AWS::HealthLake::FHIRDatastore",
+      "Properties": {
+        "DatastoreName": {
+          "Fn::Sub": "${AWS::StackName}-fhir"
+        },
+        "DatastoreTypeVersion": "R4",
+        "Tags": [
+          {
+            "Key": "Purpose",
+            "Value": "SyntheticLearningOnly"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "DatastoreId": {
+      "Value": {
+        "Ref": "LearningStore"
+      }
+    },
+    "DatastoreArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "LearningStore",
+          "DatastoreArn"
+        ]
+      }
+    },
+    "Endpoint": {
+      "Value": {
+        "Fn::GetAtt": [
+          "LearningStore",
+          "DatastoreEndpoint"
+        ]
+      }
+    }
+  }
+}

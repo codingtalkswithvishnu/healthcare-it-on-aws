@@ -64,7 +64,7 @@ The relay uses a bounded scan for this small teaching table. It does not establi
 - [Single-scenario deployment helper](tools/deploy.py)
 - [Validation record](VALIDATION.md)
 
-Book Chapters 1–13 explain the domain and standards; 14–19 introduce AWS and patterns; 20–23 apply scenarios; 24–28 cover integration, privacy, analytics, operation and deployment. The manuscript, cover, review files and EPUB are maintained outside this public Git root. No store/book-product URL was supplied; none is invented here.
+Book Chapters 1–13 explain the domain and standards; 14–19 introduce AWS and patterns; 20–23 apply scenarios; 24–28 cover integration, privacy, analytics, operation and deployment; Chapter 29 introduces AI services, models, protection, evaluation and review. The manuscript, cover, review files and EPUB are maintained outside this public Git root. No store/book-product URL was supplied; none is invented here.
 
 ## Cost and cleanup
 
@@ -73,3 +73,10 @@ AWS usage can incur charges. There is no free-tier guarantee. Delete the selecte
 ## Evidence
 
 Local checks, compilation, archive inspection, static template lint and Linux CI are distinct from a live AWS run. See [VALIDATION.md](VALIDATION.md) for the exact results and limits. No clinical, payer, regulatory or national-exchange acceptance is claimed.
+
+## Additional independent learning routes
+
+- `learning/fhir`: four fictional resources, a .NET relationship inspector with five checks, and an optional, separately billed HealthLake CloudFormation storage exercise.
+- `learning/ai`: a .NET draft-response checker with six checks and a demonstration that mechanical validation cannot establish factual correctness. No model call or AI deployment is performed.
+
+Run each project using its README. Neither local learning route deploys AWS resources. The five original scenarios still deploy independently through `tools/deploy.py`; the optional HealthLake stack uses the separate explicit instructions in its own README.

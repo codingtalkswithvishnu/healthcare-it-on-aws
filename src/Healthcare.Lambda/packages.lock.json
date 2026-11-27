@@ -42,6 +42,7 @@
       "healthcare.core": {
         "type": "Project"
       }
-    }
+    },
+    "net11.0/linux-x64": {}
   }
 }

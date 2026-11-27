@@ -1,0 +1,20 @@
+{
+  "resourceType": "Patient",
+  "id": "cg-1001",
+  "identifier": [
+    {
+      "system": "https://cedargrove.example/patients",
+      "value": "CG-1001"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Example",
+      "given": [
+        "Asha"
+      ]
+    }
+  ]
+}
