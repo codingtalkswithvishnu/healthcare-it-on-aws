@@ -1,13 +1,19 @@
-# Healthcare IT with serverless AWS
+# Healthcare IT on AWS
 
-Companion examples for **Understanding Healthcare IT: Terms, Workflows, and Serverless Applications on AWS**, by **Vishnu VG**.
+Companion examples for **Healthcare IT on AWS: Terms, Workflows, and Serverless Applications**, by **Vishnu VG**.
 
 These original examples help IT professionals new to healthcare understand patient, provider, payer, pharma and MedTech workflows. All data is fictional. The examples teach administrative state and integration behavior; they are not clinical systems, FHIR servers, claims adjudicators, medical-device controls or certified national exchanges.
 
 ## Start here
 
 1. Install stable **.NET SDK 11.0.100** (or a compatible patch), Git and Python 3. The application is C#/.NET; Python only supports portable build/deployment scripts.
-2. Clone this repository and open its root in your terminal.
+2. Clone the companion and open its root:
+
+```bash
+git clone https://github.com/codingtalkswithvishnu/healthcare-it-on-aws.git
+cd healthcare-it-on-aws
+```
+
 3. Run the local checks before using AWS:
 
 ```bash
