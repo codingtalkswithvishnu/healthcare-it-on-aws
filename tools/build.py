@@ -6,12 +6,14 @@ import subprocess
 import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
+# Remove only the generated publish directory so old dependency files cannot enter a new archive.
+shutil.rmtree(ROOT/'artifacts/lambda', ignore_errors=True)
 dotnet=shutil.which('dotnet')
 if not dotnet: raise SystemExit('Install .NET SDK 11.0.100 and put dotnet on PATH.')
 for args in [
  ['restore','src/Healthcare.Lambda/Healthcare.Lambda.csproj','--locked-mode'],
  ['run','--project','tests/Healthcare.Checks/Healthcare.Checks.csproj'],
- ['publish','src/Healthcare.Lambda/Healthcare.Lambda.csproj','-c','Release','-r','linux-x64','--self-contained','true','-p:PublishSingleFile=false','-o','artifacts/lambda']]:
+ ['publish','--no-restore','src/Healthcare.Lambda/Healthcare.Lambda.csproj','-c','Release','-r','linux-x64','--self-contained','true','-p:PublishSingleFile=false','-o','artifacts/lambda']]:
  subprocess.run([dotnet]+args,check=True)
 out=ROOT/'artifacts/lambda'
 (out/'bootstrap').write_text('#!/bin/sh\ncd /var/task\nexec ./Healthcare.Lambda\n')

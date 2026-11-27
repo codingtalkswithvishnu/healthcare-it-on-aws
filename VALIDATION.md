@@ -16,3 +16,5 @@ The local store models an atomic acceptance boundary inside one process. It does
 ## Expanded learning routes — 28 November 2026
 
 The FHIR .NET project passes one reference graph and four invalid-relationship/ID mutations. The AI .NET project passes a reference response and five rejected response mutations, then explicitly demonstrates a factually false candidate that passes mechanical checks. Neither performs a network or model call. The HealthLake template passes cfn-lint and is not deployed. It provisions storage only; authenticated CRUD, partner conformance and clinical validation remain outside this exercise.
+
+A clean Linux CI run exposed a runtime-identifier/lock mismatch. The Lambda project now explicitly declares `linux-x64`, and publishing reuses the locked restore with `--no-restore`. The helper removes only its generated publish folder before building to prevent obsolete dependencies from entering a later archive. The new FHIR/AI readers also handle invalid exercise data with a concise nonzero-exit error; actual mutated-file runs verify that route.
